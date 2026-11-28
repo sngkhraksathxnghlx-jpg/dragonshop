@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LEMON SHOP - บริการเติมเกมและกดกิ๊ฟ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Kanit', sans-serif; }
+    .bg-sky-glow { background: radial-gradient(circle at top, #0284c7 0%, #0f172a 100%); }
+    .floating-line-btn { animation: pulse-green 2s infinite; }
+    @keyframes pulse-green {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+      70% { box-shadow: 0 0 0 15px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col justify-between">
+
+  <!-- Header / Navbar -->
+  <header class="bg-slate-800/90 backdrop-blur-md border-b border-sky-500/30 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+      <div class="flex items-center space-x-3">
+        <div class="bg-gradient-to-tr from-sky-400 to-blue-600 p-2.5 rounded-xl shadow-lg shadow-sky-500/20">
+          <i class="fa-solid fa-lemon text-yellow-300 text-2xl"></i>
+        </div>
+        <div>
+          <h1 class="text-2xl font-bold bg-gradient-to-r from-sky-400 to-blue-300 bg-clip-text text-transparent">LEMON SHOP</h1>
+          <p class="text-xs text-sky-400">ร้านขายไก่เงิน & บริการกดกิ๊ฟ</p>
+        </div>
+      </div>
+
+      <!-- User Info & Action Menu -->
+      <div id="navUserArea" class="flex items-center space-x-2">
+        <!-- JS Insert Content Here -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="max-w-6xl mx-auto px-4 py-8 flex-grow w-full">
+    
+    <!-- Hero / Announcement Banner -->
+    <div class="bg-gradient-to-r from-sky-600 to-blue-700 rounded-2xl p-6 mb-8 text-white shadow-xl relative overflow-hidden">
+      <div class="relative z-10">
+        <h2 class="text-2xl font-bold mb-2">ยินดีต้อนรับสู่ LEMON SHOP 🍋</h2>
+        <p class="text-sky-100 mb-4 text-sm md:text-base">บริการไก่เงินและบริการกดกิ๊ฟ เติมเงินง่าย ปลอดภัย จัดส่งไวผ่านระบบออนไลน์</p>
+        <div class="flex flex-wrap gap-2 text-xs md:text-sm">
+          <span class="bg-white/20 px-3 py-1 rounded-full"><i class="fa-solid fa-bolt mr-1"></i> ทำรายการเร็ว</span>
+          <span class="bg-white/20 px-3 py-1 rounded-full"><i class="fa-solid fa-shield-halved mr-1"></i> ปลอดภัย 100%</span>
+          <span class="bg-white/20 px-3 py-1 rounded-full"><i class="fa-solid fa-wallet mr-1"></i> ซองอั่งเปา TrueMoney Wallet</span>
+        </div>
+      </div>
+      <i class="fa-solid fa-store absolute -right-4 -bottom-4 text-9xl text-white/10 pointer-events-none"></i>
+    </div>
+
+    <!-- Category Filter Tabs -->
+    <div class="flex border-b border-slate-700 mb-6">
+      <button onclick="switchTab('all')" id="tab-all" class="tab-btn active px-5 py-2.5 border-b-2 border-sky-400 text-sky-400 font-medium">ทั้งหมด</button>
+      <button onclick="switchTab('cat1')" id="tab-cat1" class="tab-btn px-5 py-2.5 border-b-2 border-transparent text-slate-400 hover:text-slate-200 font-medium">หมวดหมู่ที่ 1 ไก่เงิน</button>
+      <button onclick="switchTab('cat2')" id="tab-cat2" class="tab-btn px-5 py-2.5 border-b-2 border-transparent text-slate-400 hover:text-slate-200 font-medium">หมวดหมู่ที่ 2 บริการกดกิ๊ฟ</button>
+    </div>
+
+    <!-- Category 1: ไก่เงิน -->
+    <div id="section-cat1" class="shop-section mb-10">
+      <div class="flex items-center space-x-2 mb-4 border-l-4 border-sky-400 pl-3">
+        <h3 class="text-xl font-bold text-sky-300">หมวดหมู่ที่ 1: ไก่เงิน</h3>
+        <span class="text-xs bg-red-500/20 text-red-400 px-2 py-0.5 rounded border border-red-500/30">สินค้าหมด (Stock 0)</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="cat1Grid"></div>
+    </div>
+
+    <!-- Category 2: บริการกดกิ๊ฟ -->
+    <div id="section-cat2" class="shop-section mb-10">
+      <div class="flex items-center space-x-2 mb-4 border-l-4 border-blue-500 pl-3">
+        <h3 class="text-xl font-bold text-sky-300">หมวดหมู่ที่ 2: บริการกดกิ๊ฟ</h3>
+        <span class="text-xs bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded border border-emerald-500/30">พร้อมให้บริการ</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="cat2Grid"></div>
+    </div>
+
+  </main>
+
+  <!-- Floating LINE Contact Button -->
+  <a href="https://line.me/ti/p/dR6-vHnHEb" target="_blank" class="fixed bottom-6 right-6 z-50 floating-line-btn bg-emerald-500 hover:bg-emerald-600 text-white p-3.5 rounded-full shadow-2xl flex items-center space-x-2 transition-transform hover:scale-105">
+    <i class="fa-brands fa-line text-3xl"></i>
+    <span class="hidden md:inline font-bold pr-1">ติดต่อ LINE ร้านค้า</span>
+  </a>
+
+  <!-- Footer -->
+  <footer class="bg-slate-800 border-t border-slate-700 py-6 mt-12 text-center text-slate-400 text-sm">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div>
+        <p class="font-bold text-slate-200">LEMON SHOP © 2026 - All Rights Reserved</p>
+        <p class="text-xs text-slate-500 mt-0.5">บริการเติมเงิน เติมไก่เงิน และกดกิ๊ฟราคาถูก</p>
+      </div>
+      <div class="flex items-center space-x-4">
+        <a href="https://line.me/ti/p/dR6-vHnHEb" target="_blank" class="text-emerald-400 hover:underline text-xs flex items-center gap-1">
+          <i class="fa-brands fa-line"></i> LINE: ติดต่อเจ้าของร้าน
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODALS SECTION -->
+
+  <!-- Modal: TopUp (เติมเงินซองอั่งเปา) -->
+  <div id="modalTopUp" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-slate-800 border border-slate-700 w-full max-w-md rounded-2xl p-6 shadow-2xl relative">
+      <button onclick="closeModal('modalTopUp')" class="absolute top-4 right-4 text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+      
+      <div class="flex items-center space-x-3 mb-4">
+        <div class="p-3 bg-red-500/20 text-red-400 rounded-xl">
+          <i class="fa-solid fa-envelope-open-text text-2xl"></i>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold">เติมเงินด้วยซองอั่งเปา</h3>
+          <p class="text-xs text-slate-400">TrueMoney Wallet</p>
+        </div>
+      </div>
+
+      <!-- Owner Info -->
+      <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-700 mb-4 text-xs">
+        <p class="text-slate-400 mb-1">ข้อมูลบัญชีเจ้าของร้านสำหรับตรวจสอบ:</p>
+        <p class="text-slate-200 font-medium"><i class="fa-solid fa-user text-sky-400 mr-1.5"></i>ชื่อบัญชี: <span class="text-sky-300 font-bold">ธีรภาพ กินรีวงค์</span></p>
+        <p class="text-slate-200 font-medium mt-1"><i class="fa-solid fa-phone text-sky-400 mr-1.5"></i>เบอร์ Wallet / พร้อมเพย์: <span class="text-sky-300 font-bold">065-312-8617</span></p>
+      </div>
+
+      <!-- Instruction Warning -->
+      <div class="bg-amber-500/10 border border-amber-500/30 p-3 rounded-xl mb-4 text-xs text-amber-300 space-y-1">
+        <p class="font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i> คำแนะนำและข้อระบุสำคัญ:</p>
+        <p>• รับเฉพาะ <b>TrueMoney Wallet</b> เท่านั้น</p>
+        <p>• ขณะสร้างซองอั่งเปา ต้องเลือกหัวข้อประเภทการส่งเป็น <b>"ส่งให้แค่คนเดียวเท่านั้น"</b> (จำนวนผู้รับ 1 คน)</p>
+      </div>
+
+      <form onsubmit="handleTopUp(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">วางลิงก์ซองอั่งเปา TrueMoney</label>
+          <input type="url" id="topupLink" required placeholder="https://gift.truemoney.com/v2/dynamic..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-sky-500">
+        </div>
+        <button type="submit" class="w-full bg-gradient-to-r from-red-500 to-rose-600 hover:from-red-600 hover:to-rose-700 text-white font-medium py-2.5 rounded-xl transition shadow-lg shadow-red-500/20">
+          ส่งข้อมูลเติมเงิน
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Buy Product Confirmation -->
+  <div id="modalBuy" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-slate-800 border border-slate-700 w-full max-w-md rounded-2xl p-6 shadow-2xl relative">
+      <button onclick="closeModal('modalBuy')" class="absolute top-4 right-4 text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+      
+      <h3 class="text-lg font-bold mb-1" id="buyModalTitle">ยืนยันการสั่งซื้อ</h3>
+      <p class="text-xs text-slate-400 mb-4" id="buyModalSubtitle">ตรวจสอบรายการสั่งซื้อของคุณ</p>
+
+      <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700/80 mb-4 space-y-2 text-sm">
+        <div class="flex justify-between"><span class="text-slate-400">หมวดหมู่:</span> <span id="buyItemCat" class="font-medium text-slate-200">-</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">รายการสินค้า:</span> <span id="buyItemName" class="font-bold text-sky-400">-</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">คงเหลือในสต๊อก:</span> <span id="buyItemStock" class="font-medium text-slate-200">-</span></div>
+        <div class="border-t border-slate-800 pt-2 flex justify-between"><span class="text-slate-400">ราคาทั้งสิ้น:</span> <span id="buyItemPrice" class="font-bold text-emerald-400 text-lg">-</span></div>
+      </div>
+
+      <div id="buyErrorMsg" class="hidden bg-red-500/10 border border-red-500/30 text-red-400 text-xs p-3 rounded-xl mb-4 text-center"></div>
+
+      <div class="flex space-x-3">
+        <button onclick="closeModal('modalBuy')" class="flex-1 bg-slate-700 hover:bg-slate-600 py-2.5 rounded-xl text-sm font-medium transition">ยกเลิก</button>
+        <button id="btnConfirmBuy" onclick="confirmPurchase()" class="flex-1 bg-sky-500 hover:bg-sky-600 py-2.5 rounded-xl text-sm font-medium transition text-white shadow-lg shadow-sky-500/20">ยืนยันสั่งซื้อ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Success Alert & Redirect to LINE -->
+  <div id="modalSuccess" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-slate-800 border border-slate-700 w-full max-w-md rounded-2xl p-6 shadow-2xl text-center relative">
+      <div class="w-16 h-16 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <h3 class="text-xl font-bold text-white mb-2">สั่งซื้อสำเร็จ!</h3>
+      <p class="text-sm text-emerald-400 font-medium mb-6 bg-emerald-500/10 border border-emerald-500/30 py-3 px-4 rounded-xl">
+        กรุณาติดต่อ LINE ทางร้านเพื่อรับของ
+      </p>
+      
+      <div class="space-y-3">
+        <a href="https://line.me/ti/p/dR6-vHnHEb" target="_blank" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 rounded-xl flex items-center justify-center space-x-2 shadow-lg shadow-emerald-500/20 transition">
+          <i class="fa-brands fa-line text-xl"></i>
+          <span>เปิดแชท LINE ร้านค้า</span>
+        </a>
+        <button onclick="closeModal('modalSuccess')" class="w-full bg-slate-700 hover:bg-slate-600 text-slate-300 py-2.5 rounded-xl text-sm">
+          ปิดหน้าต่างนี้
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Auth (Login/Register) -->
+  <div id="modalAuth" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-slate-800 border border-slate-700 w-full max-w-sm rounded-2xl p-6 shadow-2xl relative">
+      <button onclick="closeModal('modalAuth')" class="absolute top-4 right-4 text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+
+      <!-- Auth Tabs -->
+      <div class="flex border-b border-slate-700 mb-4">
+        <button onclick="switchAuthMode('login')" id="authTabLogin" class="flex-1 py-2 font-bold text-sky-400 border-b-2 border-sky-400">เข้าสู่ระบบ</button>
+        <button onclick="switchAuthMode('register')" id="authTabRegister" class="flex-1 py-2 font-bold text-slate-400 border-b-2 border-transparent">สมัครสมาชิก</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="formLogin" onsubmit="handleLogin(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">ชื่อผู้ใช้งาน (Username)</label>
+          <input type="text" id="loginUsername" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">รหัสผ่าน (Password)</label>
+          <input type="password" id="loginPassword" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm">
+        </div>
+        <button type="submit" class="w-full bg-sky-500 hover:bg-sky-600 text-white font-medium py-2.5 rounded-xl transition text-sm">เข้าสู่ระบบ</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="formRegister" onsubmit="handleRegister(event)" class="space-y-3 hidden">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">ตั้งชื่อผู้ใช้งาน (Username)</label>
+          <input type="text" id="regUsername" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">รหัสผ่าน (Password)</label>
+          <input type="password" id="regPassword" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm">
+        </div>
+        <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-medium py-2.5 rounded-xl transition text-sm">สร้างบัญชีผู้ใช้</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: History -->
+  <div id="modalHistory" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-slate-800 border border-slate-700 w-full max-w-xl rounded-2xl p-6 shadow-2xl relative">
+      <button onclick="closeModal('modalHistory')" class="absolute top-4 right-4 text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+      <h3 class="text-lg font-bold mb-4"><i class="fa-solid fa-clock-rotate-left text-sky-400 mr-2"></i>ประวัติการสั่งซื้อของคุณ</h3>
+      <div id="historyList" class="space-y-3 max-h-80 overflow-y-auto pr-1"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Admin Panel -->
+  <div id="modalAdmin" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-slate-800 border border-slate-700 w-full max-w-3xl rounded-2xl p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeModal('modalAdmin')" class="absolute top-4 right-4 text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+      
+      <div class="flex items-center space-x-2 border-b border-slate-700 pb-3 mb-6">
+        <i class="fa-solid fa-user-gear text-sky-400 text-2xl"></i>
+        <div>
+          <h3 class="text-lg font-bold">แผงควบคุมเจ้าของร้าน (Admin Panel)</h3>
+          <p class="text-xs text-slate-400">จัดการระบบสต๊อก ตรวจสอบสลิป และอนุมัติซองอั่งเปา</p>
+        </div>
+      </div>
+
+      <!-- Pending TopUp Approvals -->
+      <div class="mb-8">
+        <h4 class="font-bold text-amber-400 text-sm mb-3 flex items-center"><i class="fa-solid fa-envelope mr-2"></i>รายการซองอั่งเปาเติมเงิน (รออนุมัติ)</h4>
+        <div id="adminTopupList" class="space-y-2"></div>
+      </div>
+
+      <!-- Manage Stock -->
+      <div class="mb-8">
+        <h4 class="font-bold text-sky-400 text-sm mb-3 flex items-center"><i class="fa-solid fa-boxes-stacked mr-2"></i>จัดการสต๊อกสินค้า</h4>
+        <div id="adminStockList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- Settings LINE Notification -->
+      <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700">
+        <h4 class="font-bold text-emerald-400 text-sm mb-2"><i class="fa-solid fa-bell mr-2"></i>ตั้งค่าการแจ้งเตือน LINE เจ้าของร้าน</h4>
+        <p class="text-xs text-slate-400 mb-3">ใส่ Webhook URL หรือ Token สำหรับรับการแจ้งเตือนเวลามีคนสั่งซื้อสินค้า</p>
+        <div class="flex space-x-2">
+          <input type="text" id="webhookUrlInput" placeholder="https://discord.com/api/webhooks/... หรือ LINE Webhook" class="flex-1 bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-200">
+          <button onclick="saveWebhookSettings()" class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-1.5 rounded-lg text-xs font-medium">บันทึก</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // INITIAL PRODUCTS DATA
+    let products = [
+      // Cat 1: ไก่เงิน (Stock = 0)
+      { id: 'k1', cat: 'cat1', catName: 'ไก่เงิน', name: 'ไก่ 1m', price: 20, stock: 0 },
+      { id: 'k2', cat: 'cat1', catName: 'ไก่เงิน', name: 'ไก่ 2m', price: 50, stock: 0 },
+      { id: 'k3', cat: 'cat1', catName: 'ไก่เงิน', name: 'ไก่ 3M', price: 75, stock: 0 },
+      { id: 'k4', cat: 'cat1', catName: 'ไก่เงิน', name: 'ไก่ 4M', price: 120, stock: 0 },
+
+      // Cat 2: บริการกดกิ๊ฟ
+      { id: 'g1', cat: 'cat2', catName: 'บริการกดกิ๊ฟ', name: 'บ้านหรู', price: 700, stock: 100 },
+      { id: 'g2', cat: 'cat2', catName: 'บริการกดกิ๊ฟ', name: 'เซฟใต้บ้านหรู', price: 250, stock: 100 },
+      { id: 'g3', cat: 'cat2', catName: 'บริการกดกิ๊ฟ', name: 'สร้างแก๊ง', price: 160, stock: 100 },
+      { id: 'g4', cat: 'cat2', catName: 'บริการกดกิ๊ฟ', name: 'เพิ่มสมาชิกคนในแก๊ง', price: 25, stock: 100 }
+    ];
+
+    // STATE MANAGEMENT
+    let currentUser = JSON.parse(localStorage.getItem('lemon_current_user')) || null;
+    let pendingTopups = JSON.parse(localStorage.getItem('lemon_pending_topups')) || [];
+    let selectedProduct = null;
+
+    // INITIALIZE
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProducts();
+      updateNavUser();
+      loadAdminPanel();
+    });
+
+    // RENDER PRODUCTS
+    function renderProducts() {
+      const c1Grid = document.getElementById('cat1Grid');
+      const c2Grid = document.getElementById('cat2Grid');
+      c1Grid.innerHTML = '';
+      c2Grid.innerHTML = '';
+
+      products.forEach(p => {
+        const isOutOfStock = p.stock <= 0;
+        const cardHTML = `
+          <div class="bg-slate-800 border border-slate-700/80 rounded-2xl p-4 flex flex-col justify-between hover:border-sky-500/50 transition shadow-lg">
+            <div>
+              <div class="flex justify-between items-start mb-2">
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${p.cat === 'cat1' ? 'bg-sky-500/10 text-sky-400 border border-sky-500/20' : 'bg-blue-500/10 text-blue-400 border border-blue-500/20'}">${p.catName}</span>
+                <span class="text-xs ${isOutOfStock ? 'text-red-400 font-bold' : 'text-slate-400'}">
+                  ${isOutOfStock ? '<i class="fa-solid fa-triangle-exclamation mr-1"></i>สินค้าหมด' : 'สต๊อก: ' + p.stock + ' ชิ้น'}
+                </span>
+              </div>
+              <h4 class="font-bold text-slate-100 text-lg mb-1">${p.name}</h4>
+              <p class="text-emerald-400 font-bold text-xl mb-4">${p.price} <span class="text-sm">฿</span></p>
+            </div>
+            <button onclick="openBuyModal('${p.id}')" ${isOutOfStock ? 'disabled' : ''} class="w-full py-2.5 rounded-xl font-medium text-sm transit
